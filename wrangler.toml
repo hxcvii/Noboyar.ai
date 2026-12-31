@@ -1,0 +1,16 @@
+name = "noboyar-ai"
+main = "src/worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[[rules]]
+type = "Text"
+globs = ["**/*.html"]
+fallthrough = true
+
+
+[[kv_namespaces]]
+binding = "LEADS"
+id = "2392c20b65634a6480f435338aa3e160"
+
+routes = [{ pattern = "hxcvii.ir", custom_domain = true }]

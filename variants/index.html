@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>نوبویار — ۱۰ نمونه ظاهر</title>
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:Ravi;src:url(/assets/Ravi-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Ravi;src:url(/assets/Ravi-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Ravi;src:url(/assets/Ravi-ExtraBlack.woff2) format("woff2");font-weight:900;font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;background:#ece7df;color:#2b2118;font-family:Ravi,system-ui,Tahoma,sans-serif;line-height:1.85}
+.wrap{width:min(1060px,100% - 32px);margin-inline:auto}
+.top{padding:44px 0 8px;text-align:center}
+.top h1{margin:0 0 8px;font-size:clamp(26px,5vw,38px);font-weight:900}
+.top p{margin:0 auto;color:#6f6154;max-width:38em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:34px;padding:36px 0 90px}
+.item{background:#fff;border:1px solid #ddd2c2;border-radius:22px;padding:18px;box-shadow:0 14px 36px rgba(70,48,28,.10)}
+.item.selected{outline:3px solid #a84a26;outline-offset:2px}
+.meta{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.num{width:34px;height:34px;flex:none;border-radius:50%;background:#2b2118;color:#fff;display:grid;place-items:center;font-weight:900}
+.meta b{font-size:17px}
+.meta small{display:block;color:#7d6f60;line-height:1.5}
+.dots{margin-inline-start:auto;display:flex;gap:5px}
+.dots i{width:16px;height:16px;border-radius:50%;border:1px solid rgba(0,0,0,.12)}
+.pick{width:100%;margin-top:14px;border:1px solid #cbb99f;background:#fbf6ee;border-radius:999px;padding:11px;font:inherit;font-weight:800;cursor:pointer}
+.pick:hover{border-color:#a84a26;color:#a84a26}
+.item.selected .pick{background:#a84a26;color:#fff;border-color:#a84a26}
+.bar{position:fixed;inset-inline:14px;bottom:calc(12px + env(safe-area-inset-bottom));background:#2b2118;color:#fff;border-radius:16px;padding:13px 18px;text-align:center;font-weight:800;box-shadow:0 18px 44px rgba(0,0,0,.28);display:none;z-index:9}
+.bar.show{display:block}
+/* ---- variant frame ---- */
+.frame{border-radius:26px;overflow:hidden;border:1px solid rgba(0,0,0,.08);height:630px;display:flex;flex-direction:column;background:var(--bg);color:var(--ink)}
+.f-head{display:flex;align-items:center;justify-content:space-between;padding:16px 20px}
+.f-brand{display:flex;align-items:center;gap:8px;font-weight:900;font-size:17px}
+.f-mark{width:30px;height:30px;border-radius:var(--markr,9px);background:var(--deep);color:var(--onDeep,#fff);display:grid;place-items:center;font-size:15px}
+.f-cta-sm{background:var(--deep);color:var(--onDeep,#fff);border-radius:var(--btnr,999px);padding:5px 16px;font-size:13px;font-weight:800}
+.f-body{padding:10px 22px 0;flex:1;display:flex;flex-direction:column}
+.f-eye{color:var(--accent);font-weight:800;font-size:13px}
+.f-h{font-size:31px;line-height:1.45;font-weight:900;margin:8px 0 10px}
+.f-h em{font-style:normal;color:var(--accent)}
+.f-p{color:var(--muted);margin:0 0 18px;font-size:15px;line-height:1.95}
+.f-btns{display:flex;gap:9px;flex-wrap:wrap}
+.f-btn{background:var(--accent);color:var(--onAccent,#fff);border-radius:var(--btnr,999px);padding:10px 20px;font-weight:800;font-size:14.5px}
+.f-btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.f-card{margin-top:auto;margin-bottom:20px;background:var(--card);border:1px solid var(--line);border-radius:var(--cardr,18px);padding:16px;box-shadow:var(--cardshadow,0 14px 34px rgba(0,0,0,.08))}
+.f-card .row{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.f-card .row:last-child{border-bottom:0}
+.f-card .row b{color:var(--deep)}
+.f-card .cap{font-size:12.5px;color:var(--muted);margin-bottom:4px}
+.f-times{display:flex;gap:6px;margin-top:10px}
+.f-times span{border:1px solid var(--line);border-radius:999px;padding:2px 12px;font-size:13px;font-weight:700}
+.f-times span.on{background:var(--accent);color:var(--onAccent,#fff);border-color:var(--accent)}
+/* layout modifiers */
+.center .f-body{text-align:center;align-items:center}
+.center .f-btns{justify-content:center}
+.center .f-card{width:100%;text-align:start}
+.bigtype .f-h{font-size:42px;line-height:1.3}
+.bigtype .f-p{font-size:14px}
+.bento .f-card{border:0;box-shadow:none;background:transparent;padding:0}
+.bento .f-card .row{background:var(--card);border:0;border-radius:14px;padding:12px 14px;margin-bottom:8px}
+.bento .f-card .cap{display:none}
+.gridline .f-head{border-bottom:2px solid var(--ink)}
+.gridline .f-card{box-shadow:none}
+.soft .frame{border-radius:36px}
+.soft .f-card{border-radius:26px}
+.split .f-body{padding-top:0}
+.split .band{background:var(--deep);color:var(--onDeep,#fff);margin:0 -22px;padding:22px}
+.split .band .f-p{color:var(--onDeepMuted,#d8e2ec)}
+.split .band .f-eye{color:var(--accentSoft,var(--accent))}
+</style>
+</head>
+<body>
+<div class="wrap top">
+  <h1>۱۰ نمونه ظاهر نوبویار</h1>
+  <p>هر نمونه رنگ، تم و چیدمان خودش را دارد. روی «همین ظاهر را انتخاب می‌کنم» بزن و شماره‌اش را به من بگو؛ سایت و ویترین را با همان می‌سازم.</p>
+</div>
+<div class="wrap grid" id="grid"></div>
+<div class="bar" id="bar"></div>
+<script>
+"use strict";
+const V = [
+ {name:"گرم کرم و سفالی", desc:"مینیمال، صمیمی، نزدیک به فضای سالن", layout:"editorial",
+  vars:"--bg:#fbf6ee;--ink:#2b1d16;--deep:#2b1d16;--accent:#a84a26;--muted:#7a6a5e;--card:#fffdf9;--line:#eadbc8"},
+ {name:"سرمه‌ای و فیروزه‌ای", desc:"رسمی، سازمانی، فناوری‌محور", layout:"split",
+  vars:"--bg:#f4f8fb;--ink:#0b1f3a;--deep:#0b1f3a;--accent:#0b7c7c;--accentSoft:#5eead4;--onDeepMuted:#b3c9de;--muted:#5a6a7a;--card:#ffffff;--line:#dde6ee;--btnr:12px;--cardr:14px"},
+ {name:"مشکی و طلایی لوکس", desc:"پریمیوم، کلینیک‌های لاکچری", layout:"center bigtype",
+  vars:"--bg:#12100e;--ink:#f3ead9;--deep:#c6a15b;--onDeep:#171310;--accent:#c6a15b;--onAccent:#171310;--muted:#b8ab94;--card:#1d1915;--line:#3a3227;--btnr:4px;--cardr:6px;--markr:4px"},
+ {name:"صورتی ملایم و رزگلد", desc:"زنانه، لطیف، سالن‌های زیبایی", layout:"center soft",
+  vars:"--bg:#fdf3f1;--ink:#4a2430;--deep:#8e3b52;--accent:#c05a76;--muted:#97707c;--card:#ffffff;--line:#f2d9dc;--cardr:26px"},
+ {name:"سبز زیتونی و کرم", desc:"طبیعی، آرام، حس اسپا و پوست", layout:"editorial soft",
+  vars:"--bg:#f5f3ea;--ink:#2e3524;--deep:#44502f;--accent:#6b7c43;--muted:#767a68;--card:#fffef8;--line:#e0ddc9"},
+ {name:"بنفش تیره و یاسی", desc:"جسور، مدرن، برند دیجیتال زیبایی", layout:"split",
+  vars:"--bg:#f7f3fb;--ink:#2c1a44;--deep:#2c1a44;--accent:#7c4dbd;--accentSoft:#cdb2f2;--onDeepMuted:#cdbfe4;--muted:#6f6390;--card:#ffffff;--line:#e4d9f2;--btnr:14px"},
+ {name:"سفید مینیمال سوئیسی", desc:"خلوت، دقیق، تایپوگرافی‌محور", layout:"gridline bigtype",
+  vars:"--bg:#ffffff;--ink:#111111;--deep:#111111;--accent:#d93a2b;--muted:#666666;--card:#ffffff;--line:#e3e3e3;--btnr:0px;--cardr:0px;--markr:0px"},
+ {name:"نارنجی گرم بنتو", desc:"پرانرژی، کارت‌های درشت و شاد", layout:"bento",
+  vars:"--bg:#fff6ec;--ink:#3a2410;--deep:#3a2410;--accent:#e06a1f;--muted:#8a6f57;--card:#ffe9d2;--line:#f3d9bd;--cardr:16px"},
+ {name:"آبی روشن کلینیکی", desc:"تمیز، پزشکی، اعتمادساز برای کلینیک", layout:"editorial",
+  vars:"--bg:#f2f8fc;--ink:#12344d;--deep:#0f5e8c;--accent:#1493c9;--muted:#5f7d92;--card:#ffffff;--line:#d7e9f4;--btnr:10px;--cardr:12px"},
+ {name:"شکلاتی و بژ بوتیکی", desc:"گرم تیره، تایپ درشت، بوتیک لوکس", layout:"bigtype",
+  vars:"--bg:#efe6da;--ink:#33241a;--deep:#33241a;--accent:#96613a;--muted:#7d6a58;--card:#fbf5ec;--line:#ddcbb2;--btnr:999px;--cardr:20px"},
+];
+const fa = n => String(n).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]);
+const grid = document.getElementById("grid");
+grid.innerHTML = V.map((v,i)=>{
+  const colors = [...v.vars.matchAll(/--(?:bg|deep|accent|card):(#[0-9a-f]{6})/gi)].map(m=>m[1]);
+  const inner = `
+    <div class="f-eye">نوبویار — سالن و کلینیک زیبایی مشهد</div>
+    <div class="f-h">مشتری علاقه‌مندتان را<br><em>از دست ندهید.</em></div>
+    <p class="f-p">مشتری قیمت و ساعت خالی را می‌بیند و خودش ثبت می‌کند؛ پیگیری تا نوبت قطعی با ماست.</p>
+    <div class="f-btns"><span class="f-btn">نمونه لینک را تست کنید</span><span class="f-btn ghost">شرایط پایلوت</span></div>`;
+  const body = v.layout.includes("split")
+    ? `<div class="f-body"><div class="band">${inner}</div>${card()}</div>`
+    : `<div class="f-body">${inner}${card()}</div>`;
+  function card(){ return `<div class="f-card"><div class="cap">سالن زیبایی نمونه — خدمات و قیمت</div>
+    <div class="row"><span>لیزر فول‌بادی</span><b>۱٬۸۰۰٬۰۰۰ تومان</b></div>
+    <div class="row"><span>فیشال تخصصی</span><b>۹۵۰٬۰۰۰ تومان</b></div>
+    <div class="f-times"><span>۱۰:۰۰</span><span class="on">۱۱:۰۰</span><span>۱۲:۰۰</span><span>۱۶:۰۰</span></div></div>`; }
+  return `<article class="item" id="item-${i+1}">
+    <div class="meta"><span class="num">${fa(i+1)}</span>
+      <span><b>${v.name}</b><small>${v.desc}</small></span>
+      <span class="dots">${colors.map(c=>`<i style="background:${c}"></i>`).join("")}</span></div>
+    <div class="${v.layout}"><div class="frame" style="${v.vars}">
+      <div class="f-head"><span class="f-brand"><span class="f-mark">ن</span>نوبویار</span><span class="f-cta-sm">درخواست پایلوت</span></div>
+      ${body}
+    </div></div>
+    <button class="pick" data-pick="${i+1}">همین ظاهر را انتخاب می‌کنم</button>
+  </article>`;
+}).join("");
+const bar = document.getElementById("bar");
+grid.addEventListener("click", e=>{
+  const b = e.target.closest("[data-pick]"); if(!b) return;
+  document.querySelectorAll(".item").forEach(el=>el.classList.remove("selected"));
+  document.getElementById("item-"+b.dataset.pick).classList.add("selected");
+  bar.textContent = "انتخاب تو: نمونه " + fa(b.dataset.pick) + " — " + V[b.dataset.pick-1].name + "؛ همین شماره را به من بگو.";
+  bar.classList.add("show");
+});
+</script>
+</body>
+</html>
